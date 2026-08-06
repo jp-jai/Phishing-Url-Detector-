@@ -1,0 +1,30 @@
+timestamp,event_type,description,user,action
+2024-02-15 08:00:00,System Start,System booted successfully,SYSTEM,Boot
+2024-02-15 08:05:23,Login,User john logged in successfully,john,Login
+2024-02-15 08:10:15,File Access,Accessed document financial_report_2024.xlsx,john,Read
+2024-02-15 08:15:30,File Access,Accessed document passwords.txt,john,Read
+2024-02-15 08:20:45,File Copy,Copied 15 files to USB drive E:\,john,Copy
+2024-02-15 08:25:00,Process Start,Started powershell.exe with admin privileges,john,Execute
+2024-02-15 08:30:12,Network,Outbound connection to 185.220.101.45:443,SYSTEM,Connect
+2024-02-15 08:35:22,File Delete,Deleted browsing_history.db,john,Delete
+2024-02-15 08:35:25,File Delete,Deleted temp_files_001.tmp,john,Delete
+2024-02-15 08:35:28,File Delete,Deleted temp_files_002.tmp,john,Delete
+2024-02-15 08:35:31,File Delete,Deleted temp_files_003.tmp,john,Delete
+2024-02-15 08:35:34,File Delete,Deleted logs_backup.zip,john,Delete
+2024-02-15 08:35:37,File Delete,Deleted cache_data.dat,john,Delete
+2024-02-15 08:35:40,File Delete,Deleted recent_docs.lnk,john,Delete
+2024-02-15 08:35:43,File Delete,Deleted user_activity.log,john,Delete
+2024-02-15 08:35:46,File Delete,Deleted system_audit.txt,john,Delete
+2024-02-15 08:35:49,File Delete,Deleted security_events.evtx,john,Delete
+2024-02-15 11:45:00,Login,User admin logged in,admin,Login
+2024-02-15 11:50:15,File Access,Accessed database customer_records.db,admin,Read
+2024-02-15 11:55:30,Logout,User admin logged out,admin,Logout
+2024-02-15 12:00:00,System,Scheduled task executed: backup_routine,SYSTEM,Execute
+2024-02-15 14:30:00,Login,Failed login attempt for user root,UNKNOWN,Login
+2024-02-15 14:30:15,Login,Failed login attempt for user root,UNKNOWN,Login
+2024-02-15 14:30:30,Login,Failed login attempt for user root,UNKNOWN,Login
+2024-02-15 14:30:45,Login,Successful login for user root,root,Login
+2024-02-15 14:35:00,Registry,Registry key modified: HKLM\Software\Microsoft\Windows\CurrentVersion\Run,root,Modify
+2024-02-15 14:40:00,Process,Suspicious process detected: keylogger.exe,SYSTEM,Alert
+2024-02-15 17:00:00,Logout,User john logged out,john,Logout
+2024-02-15 17:05:00,System Shutdown,System shutting down,SYSTEM,Shutdown

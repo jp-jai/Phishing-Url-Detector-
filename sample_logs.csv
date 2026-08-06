@@ -1,0 +1,24 @@
+timestamp,event_type,description,source
+2024-02-17 08:00:00,LOGIN,User admin logged in successfully,System
+2024-02-17 08:05:23,FILE_ACCESS,Accessed file: C:\Users\admin\Documents\sensitive.docx,FileSystem
+2024-02-17 08:10:15,PROCESS_START,Started process: chrome.exe,ProcessMonitor
+2024-02-17 08:15:42,NETWORK,Outbound connection to 192.168.1.100:443,Network
+2024-02-17 08:20:30,FILE_MODIFY,Modified file: C:\Windows\System32\config\SAM,FileSystem
+2024-02-17 08:25:00,SUSPICIOUS,Process mimikatz.exe detected,SecurityMonitor
+2024-02-17 09:30:15,DELETE,Deleted file: C:\Temp\evidence1.log,FileSystem
+2024-02-17 09:30:18,DELETE,Deleted file: C:\Temp\evidence2.log,FileSystem
+2024-02-17 09:30:21,DELETE,Deleted file: C:\Temp\evidence3.log,FileSystem
+2024-02-17 09:30:25,DELETE,Deleted file: C:\Temp\evidence4.log,FileSystem
+2024-02-17 09:30:28,DELETE,Deleted file: C:\Temp\evidence5.log,FileSystem
+2024-02-17 09:30:31,DELETE,Deleted file: C:\Temp\evidence6.log,FileSystem
+2024-02-17 09:30:35,DELETE,Deleted file: C:\Temp\evidence7.log,FileSystem
+2024-02-17 09:30:38,DELETE,Deleted file: C:\Temp\evidence8.log,FileSystem
+2024-02-17 09:30:42,DELETE,Deleted file: C:\Temp\evidence9.log,FileSystem
+2024-02-17 09:30:45,DELETE,Deleted file: C:\Temp\evidence10.log,FileSystem
+2024-02-17 09:30:48,DELETE,Deleted file: C:\Temp\evidence11.log,FileSystem
+2024-02-17 12:45:00,LOGIN,User admin logged in,System
+2024-02-17 12:50:15,FILE_ACCESS,Accessed file: C:\Users\admin\Desktop\passwords.txt,FileSystem
+2024-02-17 12:55:30,NETWORK,Outbound connection to 10.0.0.50:8080,Network
+2024-02-17 13:00:00,PROCESS_START,Started process: powershell.exe,ProcessMonitor
+2024-02-17 13:05:22,REGISTRY,Modified registry key: HKLM\Software\Microsoft\Windows\CurrentVersion\Run,Registry
+2024-02-17 13:10:45,LOGOUT,User admin logged out,System

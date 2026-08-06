@@ -1,0 +1,9 @@
+Keywords,Date and Time,Source,Event ID,Task Category
+Audit Success,17-02-2026 22:19:10,Microsoft-Windows-Security-Auditing,4798,User Account Management
+Audit Success,17-02-2026 22:18:49,Microsoft-Windows-Security-Auditing,4798,User Account Management
+Audit Success,17-02-2026 22:17:55,Microsoft-Windows-Security-Auditing,4798,User Account Management
+Audit Success,17-02-2026 22:16:30,Microsoft-Windows-Security-Auditing,4672,Special Logon
+Audit Success,17-02-2026 22:15:00,Microsoft-Windows-Security-Auditing,4624,Logon
+Audit Failure,17-02-2026 22:10:00,Microsoft-Windows-Security-Auditing,4625,Logon
+Audit Success,17-02-2026 22:05:00,Microsoft-Windows-Security-Auditing,4688,Process Creation
+Audit Success,17-02-2026 22:00:00,Microsoft-Windows-Security-Auditing,4689,Process Termination

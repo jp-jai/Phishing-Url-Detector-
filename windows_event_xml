@@ -1,0 +1,153 @@
+"""
+Windows Event Log XML Parser
+Handles XML format Windows Event Logs
+"""
+import xml.etree.ElementTree as ET
+from datetime import datetime
+import re
+
+
+class WindowsEventLogXMLParser:
+    def __init__(self):
+        self.events = []
+    
+    def parse_xml_file(self, filepath):
+        """Parse Windows Event Log XML file"""
+        try:
+            tree = ET.parse(filepath)
+            root = tree.getroot()
+            
+            # Handle different XML structures
+            # Try to find Event elements
+            events = root.findall('.//Event') or root.findall('./Event')
+            
+            if not events:
+                # Try parsing as raw XML text
+                return self.parse_xml_text(open(filepath, 'r', encoding='utf-8', errors='ignore').read())
+            
+            for event in events:
+                parsed_event = self._parse_event_element(event)
+                if parsed_event:
+                    self.events.append(parsed_event)
+            
+            return {
+                'success': True,
+                'events_parsed': len(self.events),
+                'message': f'Parsed {len(self.events)} events from XML'
+            }
+            
+        except Exception as e:
+            # Try parsing as text if XML parsing fails
+            return self.parse_xml_text(open(filepath, 'r', encoding='utf-8', errors='ignore').read())
+    
+    def parse_xml_text(self, xml_text):
+        """Parse XML text that might not be well-formed"""
+        events_parsed = 0
+        
+        # Extract event information using regex
+        # Pattern for Event ID
+        event_ids = re.findall(r'<EventID[^>]*>(\d+)</EventID>', xml_text)
+        
+        # Pattern for TimeCreated
+        timestamps = re.findall(r'SystemTime=["\']([^"\']+)["\']', xml_text)
+        
+        # Pattern for Computer
+        computers = re.findall(r'<Computer>([^<]+)</Computer>', xml_text)
+        
+        # Pattern for Security IDs
+        sids = re.findall(r'<Data Name=["\']SubjectUserSid["\']>([^<]+)</Data>', xml_text)
+        
+        # Pattern for Account Names
+        accounts = re.findall(r'<Data Name=["\']SubjectUserName["\']>([^<]+)</Data>', xml_text)
+        
+        # Pattern for Process Names
+        processes = re.findall(r'<Data Name=["\']ProcessName["\']>([^<]+)</Data>', xml_text)
+        
+        # Combine extracted data
+        max_events = max(len(event_ids), len(timestamps), len(computers))
+        
+        for i in range(max_events):
+            event = {
+                'timestamp': timestamps[i] if i < len(timestamps) else datetime.now().isoformat(),
+                'source': 'Windows Event Log (XML)',
+                'event_type': f"Event ID {event_ids[i]}" if i < len(event_ids) else 'Unknown',
+                'event_id': event_ids[i] if i < len(event_ids) else 'N/A',
+                'computer': computers[i] if i < len(computers) else 'Unknown',
+                'description': self._build_description(
+                    event_ids[i] if i < len(event_ids) else None,
+                    accounts[i] if i < len(accounts) else None,
+                    processes[i] if i < len(processes) else None
+                ),
+                'raw_data': {
+                    'event_id': event_ids[i] if i < len(event_ids) else None,
+                    'security_id': sids[i] if i < len(sids) else None,
+                    'account': accounts[i] if i < len(accounts) else None,
+                    'process': processes[i] if i < len(processes) else None,
+                    'computer': computers[i] if i < len(computers) else None
+                }
+            }
+            self.events.append(event)
+            events_parsed += 1
+        
+        return {
+            'success': True,
+            'events_parsed': events_parsed,
+            'message': f'Parsed {events_parsed} events from XML text'
+        }
+    
+    def _parse_event_element(self, event_elem):
+        """Parse a single Event XML element"""
+        try:
+            # Extract System information
+            system = event_elem.find('.//System')
+            if system is None:
+                return None
+            
+            event_id = system.find('.//EventID')
+            time_created = system.find('.//TimeCreated')
+            computer = system.find('.//Computer')
+            
+            # Extract EventData
+            event_data = event_elem.find('.//EventData')
+            data_dict = {}
+            if event_data is not None:
+                for data in event_data.findall('.//Data'):
+                    name = data.get('Name', 'Unknown')
+                    value = data.text or ''
+                    data_dict[name] = value
+            
+            return {
+                'timestamp': time_created.get('SystemTime') if time_created is not None else datetime.now().isoformat(),
+                'source': 'Windows Event Log (XML)',
+                'event_type': f"Event ID {event_id.text if event_id is not None else 'Unknown'}",
+                'event_id': event_id.text if event_id is not None else 'N/A',
+                'computer': computer.text if computer is not None else 'Unknown',
+                'description': self._build_description_from_data(event_id.text if event_id is not None else None, data_dict),
+                'raw_data': data_dict
+            }
+        except Exception as e:
+            return None
+    
+    def _build_description(self, event_id, account, process):
+        """Build description from parsed data"""
+        descriptions = {
+            '4798': f'User group membership enumerated - Account: {account or "Unknown"}, Process: {process or "Unknown"}',
+            '4672': f'Special privileges assigned to logon - Account: {account or "Unknown"}',
+            '4624': f'Successful logon - Account: {account or "Unknown"}',
+            '4625': f'Failed logon - Account: {account or "Unknown"}',
+            '4688': f'Process created - Process: {process or "Unknown"}',
+            '4689': f'Process terminated - Process: {process or "Unknown"}'
+        }
+        
+        return descriptions.get(event_id, f'Event ID {event_id}')
+    
+    def _build_description_from_data(self, event_id, data_dict):
+        """Build description from event data dictionary"""
+        account = data_dict.get('SubjectUserName', data_dict.get('TargetUserName', 'Unknown'))
+        process = data_dict.get('ProcessName', 'Unknown')
+        
+        return self._build_description(event_id, account, process)
+    
+    def get_events(self):
+        """Return parsed events in timeline format"""
+        return self.events

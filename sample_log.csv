@@ -1,0 +1,16 @@
+timestamp,event_type,description,user,status
+2024-02-17 08:00:00,Login,User login successful,admin,success
+2024-02-17 08:05:23,File Access,Accessed sensitive_data.xlsx,admin,success
+2024-02-17 08:10:15,Process Start,Started powershell.exe,admin,warning
+2024-02-17 08:15:00,File Delete,Deleted audit_log.txt,admin,warning
+2024-02-17 08:15:05,File Delete,Deleted security_log.txt,admin,warning
+2024-02-17 08:15:10,File Delete,Deleted event_log.evtx,admin,critical
+2024-02-17 10:30:00,Login,User login successful,user1,success
+2024-02-17 10:35:20,File Access,Accessed documents folder,user1,success
+2024-02-17 11:00:00,Logout,User logout,user1,success
+2024-02-17 14:00:00,Login,Failed login attempt,unknown,failure
+2024-02-17 14:00:30,Login,Failed login attempt,unknown,failure
+2024-02-17 14:01:00,Login,Failed login attempt,unknown,failure
+2024-02-17 14:05:00,Process Start,Started cmd.exe from temp folder,system,critical
+2024-02-17 14:06:00,Network,Outbound connection to unknown IP,system,warning
+2024-02-17 14:10:00,File Create,Created suspicious.exe in temp,system,critical

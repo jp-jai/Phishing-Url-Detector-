@@ -1,0 +1,51 @@
+[
+  {
+    "name": "explorer.exe",
+    "pid": "1234",
+    "ppid": "1000",
+    "path": "C:\\Windows\\explorer.exe"
+  },
+  {
+    "name": "powershell.exe",
+    "pid": "5678",
+    "ppid": "0",
+    "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  {
+    "name": "svchost.exe",
+    "pid": "2345",
+    "ppid": "500",
+    "path": "C:\\Windows\\System32\\svchost.exe"
+  },
+  {
+    "name": "suspicious_1a2b3c.exe",
+    "pid": "9999",
+    "ppid": "1234",
+    "path": "C:\\Users\\Admin\\AppData\\Local\\Temp\\suspicious_1a2b3c.exe"
+  },
+  {
+    "name": "mimikatz.exe",
+    "pid": "8888",
+    "ppid": "5678",
+    "path": "C:\\Temp\\mimikatz.exe"
+  },
+  {
+    "name": "cmd.exe",
+    "pid": "7777",
+    "ppid": "0",
+    "path": "N/A"
+  },
+  {
+    "name": "chrome.exe",
+    "pid": "3456",
+    "ppid": "1234",
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+  },
+  {
+    "name": "lsass.exe",
+    "pid": "600",
+    "ppid": "500",
+    "path": "C:\\Windows\\System32\\lsass.exe",
+    "accessed_by": "unknown_process"
+  }
+]

@@ -1,0 +1,154 @@
+/* Custom Styles for Forensic Investigation System */
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.metric-card {
+    border-left: 4px solid #007bff;
+    transition: transform 0.2s;
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.metric-card h4 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.card {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 1rem;
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+#timeline-table {
+    font-size: 0.9rem;
+}
+
+#timeline-table tbody tr:hover {
+    background-color: #f1f3f5;
+}
+
+.severity-high {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.severity-medium {
+    color: #ffc107;
+    font-weight: bold;
+}
+
+.severity-low {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.alert {
+    margin-top: 1rem;
+}
+
+.finding-card {
+    border-left: 4px solid #dc3545;
+    margin-bottom: 0.5rem;
+}
+
+.finding-card.medium {
+    border-left-color: #ffc107;
+}
+
+.finding-card.low {
+    border-left-color: #28a745;
+}
+
+.process-item {
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    background-color: white;
+}
+
+.process-item.suspicious {
+    border-left: 4px solid #dc3545;
+    background-color: #fff5f5;
+}
+
+.badge-custom {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.ai-insight {
+    background-color: #e7f3ff;
+    border-left: 4px solid #007bff;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+}
+
+.risk-indicator {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.risk-high {
+    background-color: #dc3545;
+}
+
+.risk-medium {
+    background-color: #ffc107;
+}
+
+.risk-low {
+    background-color: #28a745;
+}
+
+pre {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 4px;
+    border: 1px solid #dee2e6;
+}
+
+.timeline-event {
+    padding: 0.5rem;
+    margin-bottom: 0.25rem;
+    border-left: 3px solid #007bff;
+    background-color: white;
+}
+
+.btn-group-vertical .btn {
+    margin-bottom: 0.5rem;
+}
